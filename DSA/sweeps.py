@@ -532,7 +532,7 @@ class DefaultSweeper(BaseSweeper):
     
     def get_rank(self, model) -> int:
         if self.model_class_name == 'DMDc':
-            return model.rank_output        # A_v is rank_output x rank_output; model.rank is the input rank
+            return model.A_v.shape[0]       # the fitted state rank; model.rank is the input rank
         return getattr(model, 'rank', getattr(model, 'rank_output', 1))
     
     def predict(self, model, test_data: np.ndarray, n_steps: int) -> np.ndarray:
