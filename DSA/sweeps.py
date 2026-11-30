@@ -515,6 +515,9 @@ class DefaultSweeper(BaseSweeper):
         if self.model_class_name == 'DMD':
             model = DMD(data=self.train_data, **kwargs)
         elif self.model_class_name == 'DMDc':
+            # DMDc has no `rank` argument: the swept rank is its output (state) rank
+            if 'rank' in kwargs:
+                kwargs['rank_output'] = kwargs.pop('rank')
             model = DMDc(self.train_data, self.train_control, **kwargs)
         elif self.model_class_name == 'SubspaceDMDc':
             model = SubspaceDMDc(self.train_data, self.train_control, **kwargs)
@@ -528,6 +531,8 @@ class DefaultSweeper(BaseSweeper):
         return A.cpu().detach().numpy() if hasattr(A, 'cpu') else A
     
     def get_rank(self, model) -> int:
+        if self.model_class_name == 'DMDc':
+            return model.rank_output        # A_v is rank_output x rank_output; model.rank is the input rank
         return getattr(model, 'rank', getattr(model, 'rank_output', 1))
     
     def predict(self, model, test_data: np.ndarray, n_steps: int) -> np.ndarray:
