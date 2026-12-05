@@ -207,7 +207,7 @@ def nonlinear_dimensionality_reduction(
         model = PCA(n_components=n_components, **kwargs)
     elif method.lower() == "kernel_pca":
         kernel = kwargs.get("kernel", "rbf")
-        if kernel in kwargs:
+        if "kernel" in kwargs:
             kwargs.pop("kernel")
         nystrom_components = kwargs.get("nystrom_components", 100)
         if "nystrom_components" in kwargs:
